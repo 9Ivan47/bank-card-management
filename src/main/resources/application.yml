@@ -1,0 +1,63 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: bank-rest
+  profiles:
+    active: dev
+
+---
+# DEV профиль (для локальной разработки в IDEA)
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:postgresql://localhost:5433/bank_db
+    username: postgres
+    password: BIA_Jackboy_21
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+  liquibase:
+    change-log: classpath:db/migration/master.yaml
+    enabled: true
+
+jwt:
+  secret: bank-card-management-system-secret-key-2024-jwt-token
+  expiration: 86400000
+
+logging:
+  level:
+    com.example.bankcards: INFO
+    com.example.bankcards.controller: DEBUG
+    com.example.bankcards.service: DEBUG
+    com.example.bankcards.security: DEBUG
+    com.example.bankcards.repository: DEBUG
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type: WARN
+    liquibase: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %level - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+encryption:
+  secret-key: bank-card-encryption-key-2024-32-chars!!

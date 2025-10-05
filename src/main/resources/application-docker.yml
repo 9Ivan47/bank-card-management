@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/bank_db
+    username: postgres
+    password: BIA_Jackboy_21
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  liquibase:
+    change-log: classpath:db/migration/master.yaml
+    enabled: true
+
+encryption:
+  secret-key: bank-card-encryption-key-2024-32-chars!!
+
+jwt:
+  secret: bank-card-management-system-secret-key-2024-jwt-token
+  expiration: 86400000
+
+logging:
+  level:
+    com.example.bankcards: INFO
+    org.springframework.security: WARN
